@@ -1,0 +1,285 @@
+local ScreenGui = Instance.new("ScreenGui")
+local MainFrame = Instance.new("Frame")
+local Container = Instance.new("ScrollingFrame")
+local UIGridLayout = Instance.new("UIGridLayout")
+local SearchBar = Instance.new("TextBox")
+
+ScreenGui.Name = "ValueVaultX_MinimizeStyle"
+local success, err = pcall(function()
+    ScreenGui.Parent = game:GetService("CoreGui")
+end)
+if not success then
+    ScreenGui.Parent = game:GetService("Players").LocalPlayer:WaitForChild("PlayerGui")
+end
+
+-- ==========================================
+-- FITUR MINIMIZE LOGIC
+-- ==========================================
+local IsMinimized = false
+local MinimizeBtn = Instance.new("TextButton")
+local MainCorner = Instance.new("UICorner", MainFrame)
+
+-- ==========================================
+-- MAIN FRAME (DESIGN VALUE)
+-- ==========================================
+MainFrame.Size = UDim2.new(0, 450, 0, 350)
+MainFrame.Position = UDim2.new(0.5, -225, 0.5, -175)
+MainFrame.BackgroundColor3 = Color3.fromRGB(20, 20, 20)
+MainFrame.BorderSizePixel = 4
+MainFrame.BorderColor3 = Color3.fromRGB(0, 0, 0)
+MainFrame.Active = true
+MainFrame.ClipsDescendants = false
+MainFrame.Parent = ScreenGui
+
+MainCorner.CornerRadius = UDim.new(0, 15)
+
+-- Ribbon (Judul Diubah Menjadi "Value")
+local Ribbon = Instance.new("TextLabel")
+Ribbon.Name = "Ribbon"
+Ribbon.Size = UDim2.new(0, 180, 0, 35)
+Ribbon.Position = UDim2.new(0.5, -90, 0, -15)
+Ribbon.BackgroundColor3 = Color3.fromRGB(220, 50, 80)
+Ribbon.Text = "Value" -- Diubah dari Shop menjadi Value
+Ribbon.TextColor3 = Color3.new(1, 1, 1)
+Ribbon.Font = Enum.Font.GothamBold
+Ribbon.TextSize = 18
+Ribbon.Parent = MainFrame
+Instance.new("UICorner", Ribbon).CornerRadius = UDim.new(0, 8)
+
+-- Tombol Minimize (Menggantikan Tombol X)
+MinimizeBtn.Name = "MinimizeBtn"
+MinimizeBtn.Size = UDim2.new(0, 25, 0, 25)
+MinimizeBtn.Position = UDim2.new(1, -12, 0, -12)
+MinimizeBtn.BackgroundColor3 = Color3.fromRGB(220, 50, 80)
+MinimizeBtn.Text = "-" -- Simbol Minimize
+MinimizeBtn.TextColor3 = Color3.new(1, 1, 1)
+MinimizeBtn.Font = Enum.Font.GothamBold
+MinimizeBtn.Parent = MainFrame
+Instance.new("UICorner", MinimizeBtn).CornerRadius = UDim.new(1, 0)
+
+-- Floating Open Button (Hanya muncul saat minimized)
+local OpenBtn = Instance.new("TextButton")
+OpenBtn.Size = UDim2.new(0, 50, 0, 50)
+OpenBtn.Position = UDim2.new(0, 10, 0.5, 0)
+OpenBtn.BackgroundColor3 = Color3.fromRGB(220, 50, 80)
+OpenBtn.Text = "Value"
+OpenBtn.Font = Enum.Font.GothamBold
+OpenBtn.TextColor3 = Color3.new(1, 1, 1)
+OpenBtn.TextSize = 12
+OpenBtn.Visible = false
+OpenBtn.Parent = ScreenGui
+Instance.new("UICorner", OpenBtn).CornerRadius = UDim.new(1, 0)
+
+local function ToggleMinimize()
+    IsMinimized = not IsMinimized
+    MainFrame.Visible = not IsMinimized
+    OpenBtn.Visible = IsMinimized
+end
+
+MinimizeBtn.MouseButton1Click:Connect(ToggleMinimize)
+OpenBtn.MouseButton1Click:Connect(ToggleMinimize)
+
+-- Search Bar
+SearchBar.Size = UDim2.new(0, 140, 0, 25)
+SearchBar.Position = UDim2.new(0, 15, 0, 10)
+SearchBar.PlaceholderText = "Search..."
+SearchBar.BackgroundColor3 = Color3.fromRGB(40, 40, 40)
+SearchBar.TextColor3 = Color3.new(1, 1, 1)
+SearchBar.Font = Enum.Font.Gotham
+SearchBar.TextSize = 12
+SearchBar.Parent = MainFrame
+Instance.new("UICorner", SearchBar)
+
+-- ==========================================
+-- GRID CONTAINER
+-- ==========================================
+Container.Size = UDim2.new(1, -20, 1, -60)
+Container.Position = UDim2.new(0, 10, 0, 45)
+Container.BackgroundTransparency = 1
+Container.ScrollBarThickness = 2
+Container.Parent = MainFrame
+
+UIGridLayout.Parent = Container
+UIGridLayout.CellPadding = UDim2.new(0, 8, 0, 8)
+UIGridLayout.CellSize = UDim2.new(0, 100, 0, 120)
+UIGridLayout.HorizontalAlignment = Enum.HorizontalAlignment.Center
+
+-- ==========================================
+-- DATABASE UNIT (DATA TETAP SAMA & TIDAK DIUBAH)
+-- ==========================================
+local UnitData = {
+    {Name = "Chief Clockman", Rarity = "Godlies", Value = "400,000", Demand = "6/10", Stability = "Stable", ImageID = "rbxassetid://0"},
+    {Name = "Upgraded Titan Santa", Rarity = "Cosmics", Value = "350,000", Demand = "6/10", Stability = "Unstable", ImageID = "rbxassetid://0"},
+    {Name = "Trooper Speakerman", Rarity = "Legendaries", Value = "300,000", Demand = "5/10", Stability = "Stable", ImageID = "rbxassetid://0"},
+    {Name = "Upgraded Titan Reaper", Rarity = "Godlies", Value = "250,000", Demand = "4/10", Stability = "Underpaid", ImageID = "rbxassetid://0"},
+    {Name = "Titan Santa Clock", Rarity = "Cosmics", Value = "250,000", Demand = "5/10", Stability = "Stable", ImageID = "rbxassetid://0"},
+    {Name = "Dragon Titan Drill", Rarity = "Cosmics", Value = "210,000", Demand = "6/10", Stability = "Stable", ImageID = "rbxassetid://0"},
+    {Name = "Artemis", Rarity = "Legendaries", Value = "200,000", Demand = "5/10", Stability = "Stable", ImageID = "rbxassetid://0"},
+    {Name = "Evil TV Man", Rarity = "Legendaries", Value = "150,000", Demand = "5/10", Stability = "Stable", ImageID = "rbxassetid://0"},
+    {Name = "Golden Titan Cameraman", Rarity = "Godlies", Value = "150,000", Demand = "4/10", Stability = "Stable", ImageID = "rbxassetid://0"},
+    {Name = "Headless Cameraman", Rarity = "Cosmics", Value = "150,000", Demand = "3/10", Stability = "Stable", ImageID = "rbxassetid://0"},
+    {Name = "Titan Clover Man", Rarity = "Godlies", Value = "140,000", Demand = "4/10", Stability = "Underpaid", ImageID = "rbxassetid://0"},
+    {Name = "The Knight", Rarity = "Cosmics", Value = "120,000", Demand = "6/10", Stability = "Stable", ImageID = "rbxassetid://0"},
+    {Name = "Darkheart Clockwoman", Rarity = "Godlies", Value = "100,000", Demand = "6/10", Stability = "Overpaid", ImageID = "rbxassetid://0"},
+    {Name = "Upgraded Titan Comput", Rarity = "Cosmics", Value = "100,000", Demand = "4/10", Stability = "Stable", ImageID = "rbxassetid://0"},
+    {Name = "The Knight (2nd Editi)", Rarity = "Other Editions", Value = "90,000", Demand = "6/10", Stability = "Stable", ImageID = "rbxassetid://0"},
+    {Name = "Upgraded Titan Clockm", Rarity = "Godlies", Value = "90,000", Demand = "8/10", Stability = "Overpaid", ImageID = "rbxassetid://0"},
+    {Name = "Titan Computer Woman", Rarity = "Godlies", Value = "80,000", Demand = "6/10", Stability = "Stable", ImageID = "rbxassetid://0"},
+    {Name = "Rave Speakerman", Rarity = "Exclusives", Value = "80,000", Demand = "6/10", Stability = "Recovering", ImageID = "rbxassetid://0"},
+    {Name = "Evil Secret Agent", Rarity = "Cosmics", Value = "80,000", Demand = "4/10", Stability = "Stable", ImageID = "rbxassetid://0"},
+    {Name = "Plague Doctor", Rarity = "Cosmics", Value = "80,000", Demand = "5/10", Stability = "Stable", ImageID = "rbxassetid://0"},
+    {Name = "Sniper", Rarity = "Exclusives", Value = "8,000,000", Demand = "7/10", Stability = "Stable", ImageID = "rbxassetid://0"},
+    {Name = "Sinister Clockman", Rarity = "Cosmics", Value = "1,900,000", Demand = "9/10", Stability = "Overpaid", ImageID = "rbxassetid://0"},
+    {Name = "Fighter G-toilet 5.0", Rarity = "Astral", Value = "1,800,000", Demand = "6/10", Stability = "Stable", ImageID = "rbxassetid://0"},
+    {Name = "Upgraded G-Toilet 4.0", Rarity = "Cosmics", Value = "1,550,000", Demand = "4/10", Stability = "Slowly dropping", ImageID = "rbxassetid://0"},
+    {Name = "Counter Titan", Rarity = "Godlies", Value = "800,000", Demand = "8/10", Stability = "Overpaid", ImageID = "rbxassetid://0"},
+    {Name = "Executioner Speakerma", Rarity = "Cosmics", Value = "800,000", Demand = "7/10", Stability = "Recovering", ImageID = "rbxassetid://0"},
+    {Name = "Scrooge Clockman", Rarity = "Mythics", Value = "500,000", Demand = "7/10", Stability = "Recovering", ImageID = "rbxassetid://0"},
+    {Name = "Upgraded Titan Clover", Rarity = "Cosmics", Value = "500,000", Demand = "5/10", Stability = "Stable", ImageID = "rbxassetid://0"},
+    {Name = "Astro Titan Cameraman", Rarity = "Cosmics", Value = "410,000", Demand = "8/10", Stability = "Overpaid", ImageID = "rbxassetid://0"},
+    {Name = "Galactic TriTitan", Rarity = "Cosmics", Value = "400,000", Demand = "4/10", Stability = "Stable", ImageID = "rbxassetid://0"},
+    {Name = "Void Titan Clockman", Rarity = "Godlies", Value = "80,000", Demand = "7/10", Stability = "Stable", ImageID = "rbxassetid://0"},
+    {Name = "Evil Titan Clockman", Rarity = "Godlies", Value = "75,000", Demand = "6/10", Stability = "Stable", ImageID = "rbxassetid://0"},
+    {Name = "Overclocked Titan Pen", Rarity = "Cosmics", Value = "70,000", Demand = "5/10", Stability = "Stable", ImageID = "rbxassetid://0"},
+    {Name = "Titan Icethrower", Rarity = "Godlies", Value = "65,000", Demand = "6/10", Stability = "Stable", ImageID = "rbxassetid://0"},
+    {Name = "Gold Redux Upgraded T", Rarity = "Exclusives", Value = "65,000", Demand = "4/10", Stability = "Underpaid", ImageID = "rbxassetid://0"},
+    {Name = "Gem Titan Cameraman", Rarity = "Exclusives", Value = "65,000", Demand = "6/10", Stability = "Stable", ImageID = "rbxassetid://0"},
+    {Name = "Titan TV Man", Rarity = "Mythics", Value = "65,000", Demand = "7/10", Stability = "Overpaid", ImageID = "rbxassetid://0"},
+    {Name = "Lucky TV Woman", Rarity = "Mythics", Value = "65,000", Demand = "7/10", Stability = "Overpaid", ImageID = "rbxassetid://0"},
+    {Name = "Plague Doctor (2nd Ed)", Rarity = "Other Editions", Value = "65,000", Demand = "5/10", Stability = "Stable", ImageID = "rbxassetid://0"},
+    {Name = "Evil Secret Agent (2n)", Rarity = "Other Editions", Value = "65,000", Demand = "4/10", Stability = "Stable", ImageID = "rbxassetid://0"},
+    {Name = "Secret Agent", Rarity = "Godlies", Value = "65,000", Demand = "5/10", Stability = "Underpaid", ImageID = "rbxassetid://0"},
+    {Name = "TriTitan", Rarity = "Godlies", Value = "55,000", Demand = "7/10", Stability = "Overpaid", ImageID = "rbxassetid://0"},
+    {Name = "R1CH Pablo", Rarity = "Godlies", Value = "50,000", Demand = "5/10", Stability = "Stable", ImageID = "rbxassetid://0"},
+    {Name = "Titan Ohio Man", Rarity = "Godlies", Value = "50,000", Demand = "5/10", Stability = "Stable", ImageID = "rbxassetid://0"},
+    {Name = "Samurai Cameraman", Rarity = "Exclusives", Value = "50,000", Demand = "7/10", Stability = "Overpaid", ImageID = "rbxassetid://0"},
+    {Name = "Fairy TV Woman", Rarity = "Legendaries", Value = "40,000", Demand = "2/10", Stability = "Stable", ImageID = "rbxassetid://0"},
+    {Name = "Druid Titan Pencilwoman", Rarity = "Godlies", Value = "40,000", Demand = "3/10", Stability = "Underpaid", ImageID = "rbxassetid://0"},
+    {Name = "Glacier Titan Cameraman", Rarity = "Exclusives", Value = "40,000", Demand = "5/10", Stability = "Stable", ImageID = "rbxassetid://0"},
+    {Name = "Upgraded Cinema Titan", Rarity = "Godlies", Value = "40,000", Demand = "8/10", Stability = "Overpaid", ImageID = "rbxassetid://0"},
+    {Name = "Upgraded Bemmy Titan", Rarity = "Exclusives", Value = "35,000", Demand = "6/10", Stability = "Stable", ImageID = "rbxassetid://0"},
+    {Name = "G-Toilet 5.0", Rarity = "Divine", Value = "35,000", Demand = "6/10", Stability = "Dropping", ImageID = "rbxassetid://0"},
+    {Name = "Titan Clockwoman", Rarity = "Godlies", Value = "35,000", Demand = "6/10", Stability = "Stable", ImageID = "rbxassetid://0"},
+    {Name = "Upgraded Titan Clockm", Rarity = "Other Editions", Value = "35,000", Demand = "8/10", Stability = "Stable", ImageID = "rbxassetid://0"},
+    {Name = "Speaker Strider 2.0", Rarity = "Godlies", Value = "35,000", Demand = "6/10", Stability = "Stable", ImageID = "rbxassetid://0"},
+    {Name = "Larry", Rarity = "Exclusives", Value = "35,000", Demand = "6/10", Stability = "Stable", ImageID = "rbxassetid://0"},
+    {Name = "Director Cameraman", Rarity = "Exclusives", Value = "35,000", Demand = "6/10", Stability = "Stable", ImageID = "rbxassetid://0"},
+    {Name = "Patriotic Titan Speak", Rarity = "Exclusives", Value = "30,000", Demand = "5/10", Stability = "Stable", ImageID = "rbxassetid://0"},
+    {Name = "Titan Reaper", Rarity = "Mythics", Value = "30,000", Demand = "4/10", Stability = "Stable", ImageID = "rbxassetid://0"},
+    {Name = "Titan Rocket Man", Rarity = "Mythics", Value = "30,000", Demand = "4/10", Stability = "Stable", ImageID = "rbxassetid://0"},
+    {Name = "Hacker TV Man", Rarity = "Legendaries", Value = "30,000", Demand = "4/10", Stability = "Stable", ImageID = "rbxassetid://0"},
+    {Name = "Dominus Drillman", Rarity = "Godlies", Value = "30,000", Demand = "6/10", Stability = "Stable", ImageID = "rbxassetid://0"},
+    {Name = "Fiddle Drillman", Rarity = "Mythics", Value = "30,000", Demand = "5/10", Stability = "Stable", ImageID = "rbxassetid://0"},
+    {Name = "Speakerwoman 2.0", Rarity = "Godlies", Value = "30,000", Demand = "4/10", Stability = "Dropping", ImageID = "rbxassetid://0"},
+    {Name = "Titan Pyro Speakerman", Rarity = "Godlies", Value = "25,000", Demand = "4/10", Stability = "Underpaid", ImageID = "rbxassetid://0"},
+    {Name = "Valentine Titan", Rarity = "Mythics", Value = "25,000", Demand = "5/10", Stability = "Overpaid", ImageID = "rbxassetid://0"},
+    {Name = "Turkey Titan", Rarity = "Godlies", Value = "25,000", Demand = "3/10", Stability = "Underpaid", ImageID = "rbxassetid://0"},
+    {Name = "Nugget Man", Rarity = "Godlies", Value = "25,000", Demand = "6/10", Stability = "Overpaid", ImageID = "rbxassetid://0"},
+    {Name = "Sinister Guy", Rarity = "Exclusives", Value = "25,000", Demand = "4/10", Stability = "Stable", ImageID = "rbxassetid://0"},
+    {Name = "Redux Secret Agent", Rarity = "Exclusives", Value = "25,000", Demand = "4/10", Stability = "Stable", ImageID = "rbxassetid://0"},
+    {Name = "Doomsday Nukeman", Rarity = "Godlies", Value = "25,000", Demand = "5/10", Stability = "Stable", ImageID = "rbxassetid://0"},
+    {Name = "Hammer Pencilman", Rarity = "Godlies", Value = "20,000", Demand = "5/10", Stability = "Overpaid", ImageID = "rbxassetid://0"},
+    {Name = "Titan Pencilwoman", Rarity = "Godlies", Value = "20,000", Demand = "4/10", Stability = "Underpaid", ImageID = "rbxassetid://0"},
+    {Name = "Chief Drillman", Rarity = "Godlies", Value = "20,000", Demand = "3/10", Stability = "Underpaid", ImageID = "rbxassetid://0"},
+    {Name = "Sonar Titan", Rarity = "Godlies", Value = "20,000", Demand = "3/10", Stability = "Underpaid", ImageID = "rbxassetid://0"},
+    {Name = "Redux Upgraded Titan", Rarity = "Exclusives", Value = "20,000", Demand = "7/10", Stability = "Stable", ImageID = "rbxassetid://0"},
+    {Name = "Wraith Speakerman", Rarity = "Legendaries", Value = "20,000", Demand = "3/10", Stability = "Stable", ImageID = "rbxassetid://0"},
+    {Name = "2025 Firework Master", Rarity = "Exclusives", Value = "20,000", Demand = "5/10", Stability = "Stable", ImageID = "rbxassetid://0"},
+    {Name = "Cloner Unit", Rarity = "Exclusives", Value = "20,000", Demand = "4/10", Stability = "Stable", ImageID = "rbxassetid://0"},
+    {Name = "Bunny TV Woman", Rarity = "Exclusives", Value = "20,000", Demand = "4/10", Stability = "Stable", ImageID = "rbxassetid://0"},
+    {Name = "Bemmyblox", Rarity = "Exclusives", Value = "20,000", Demand = "4/10", Stability = "Stable", ImageID = "rbxassetid://0"},
+    {Name = "Rockstar Titan Speake", Rarity = "Godlies", Value = "20,000", Demand = "5/10", Stability = "Stable", ImageID = "rbxassetid://0"},
+    {Name = "Titan Computer Man", Rarity = "Godlies", Value = "20,000", Demand = "4/10", Stability = "Stable", ImageID = "rbxassetid://0"},
+    {Name = "Cursed Titan Drillman", Rarity = "Mythics", Value = "20,000", Demand = "4/10", Stability = "Stable", ImageID = "rbxassetid://0"},
+    {Name = "Titan Clockwoman (2nd", Rarity = "Godlies", Value = "20,000", Demand = "6/10", Stability = "Stable", ImageID = "rbxassetid://0"},
+    {Name = "Evil Scientist Camera", Rarity = "Legendaries", Value = "20,000", Demand = "4/10", Stability = "Stable", ImageID = "rbxassetid://0"},
+    {Name = "Clock Strider Mech", Rarity = "Mythics", Value = "20,000", Demand = "3/10", Stability = "Stable", ImageID = "rbxassetid://0"},
+    {Name = "Battleworn G-Toilet", Rarity = "Godlies", Value = "15,000", Demand = "6/10", Stability = "Overpaid", ImageID = "rbxassetid://0"},
+    {Name = "Fred", Rarity = "Exclusives", Value = "15,000", Demand = "4/10", Stability = "Stable", ImageID = "rbxassetid://0"},
+    {Name = "Ethan099", Rarity = "Exclusives", Value = "15,000", Demand = "4/10", Stability = "Stable", ImageID = "rbxassetid://0"},
+    {Name = "Engineer cameraman", Rarity = "Exclusives", Value = "15,000", Demand = "5/10", Stability = "Stable", ImageID = "rbxassetid://0"},
+    {Name = "Upgraded Titan Rocket", Rarity = "Exclusives", Value = "15,000", Demand = "6/10", Stability = "Stable", ImageID = "rbxassetid://0"},
+    {Name = "Candy Drill Titan", Rarity = "Godlies", Value = "15,000", Demand = "4/10", Stability = "Slowly dropping", ImageID = "rbxassetid://0"},
+    {Name = "Orange Triadian", Rarity = "Exclusives", Value = "15,000", Demand = "4/10", Stability = "Stable", ImageID = "rbxassetid://0"},
+    {Name = "Toilet Inventor", Rarity = "Mythics", Value = "15,000", Demand = "3/10", Stability = "Stable", ImageID = "rbxassetid://0"},
+    {Name = "Star Captain Camerama", Rarity = "Mythics", Value = "15,000", Demand = "3/10", Stability = "Stable", ImageID = "rbxassetid://0"},
+    {Name = "Upgraded Sonar Titan", Rarity = "Exclusives", Value = "15,000", Demand = "4/10", Stability = "Stable", ImageID = "rbxassetid://0"},
+    {Name = "Digito", Rarity = "Exclusives", Value = "15,000", Demand = "4/10", Stability = "Stable", ImageID = "rbxassetid://0"},
+    {Name = "Upgraded Titan Speake", Rarity = "Mythics", Value = "12,500", Demand = "7/10", Stability = "Stable", ImageID = "rbxassetid://0"},
+    {Name = "Large Spotlight Man", Rarity = "Exclusives", Value = "12,000", Demand = "4.5/10", Stability = "Stable", ImageID = "rbxassetid://0"},
+    {Name = "Hammer Pencilman (2nd)", Rarity = "Other Editions", Value = "10,000", Demand = "5/10", Stability = "Overpaid", ImageID = "rbxassetid://0"}
+}
+
+-- ==========================================
+-- RENDER FUNGSI KARTU UNIT
+-- ==========================================
+local function CreateUnitCard(data)
+    local Card = Instance.new("Frame")
+    Card.Name = data.Name
+    Card.BackgroundColor3 = Color3.fromRGB(30, 30, 30)
+    Card.BorderSizePixel = 0
+    Card.Parent = Container
+    Instance.new("UICorner", Card).CornerRadius = UDim.new(0, 10)
+
+    local UnitImg = Instance.new("ImageLabel")
+    UnitImg.Size = UDim2.new(0.8, 0, 0.5, 0)
+    UnitImg.Position = UDim2.new(0.1, 0, 0.1, 0)
+    UnitImg.BackgroundColor3 = Color3.fromRGB(45, 45, 45)
+    UnitImg.Image = data.ImageID
+    UnitImg.Parent = Card
+    Instance.new("UICorner", UnitImg).CornerRadius = UDim.new(0, 5)
+
+    local NameLabel = Instance.new("TextLabel")
+    NameLabel.Text = data.Name
+    NameLabel.Size = UDim2.new(1, 0, 0, 20)
+    NameLabel.Position = UDim2.new(0, 0, 0.6, 0)
+    NameLabel.TextColor3 = Color3.new(1, 1, 1)
+    NameLabel.Font = Enum.Font.GothamMedium
+    NameLabel.TextSize = 10
+    NameLabel.BackgroundTransparency = 1
+    NameLabel.Parent = Card
+
+    local PriceTag = Instance.new("TextLabel")
+    PriceTag.Size = UDim2.new(0.85, 0, 0, 22)
+    PriceTag.Position = UDim2.new(0.075, 0, 0.78, 0)
+    PriceTag.BackgroundColor3 = Color3.fromRGB(60, 180, 80)
+    PriceTag.Text = data.Value
+    PriceTag.TextColor3 = Color3.new(1, 1, 1)
+    PriceTag.Font = Enum.Font.GothamBold
+    PriceTag.TextSize = 10
+    PriceTag.Parent = Card
+    Instance.new("UICorner", PriceTag).CornerRadius = UDim.new(0, 5)
+end
+
+for _, unit in pairs(UnitData) do CreateUnitCard(unit) end
+Container.CanvasSize = UDim2.new(0, 0, 0, UIGridLayout.AbsoluteContentSize.Y + 20)
+
+-- ==========================================
+-- FITUR MOBILE DRAG
+-- ==========================================
+local UserInputService = game:GetService("UserInputService")
+local dragging, dragInput, dragStart, startPos
+local function update(input)
+    local delta = input.Position - dragStart
+    MainFrame.Position = UDim2.new(startPos.X.Scale, startPos.X.Offset + delta.X, startPos.Y.Scale, startPos.Y.Offset + delta.Y)
+end
+MainFrame.InputBegan:Connect(function(input)
+    if input.UserInputType == Enum.UserInputType.MouseButton1 or input.UserInputType == Enum.UserInputType.Touch then
+        dragging = true dragStart = input.Position startPos = MainFrame.Position
+        input.Changed:Connect(function() if input.UserInputState == Enum.UserInputState.End then dragging = false end end)
+    end
+end)
+MainFrame.InputChanged:Connect(function(input)
+    if input.UserInputType == Enum.UserInputType.MouseMovement or input.UserInputType == Enum.UserInputType.Touch then dragInput = input end
+end)
+UserInputService.InputChanged:Connect(function(input) if input == dragInput and dragging then update(input) end end)
+
+-- Search Logic
+SearchBar:GetPropertyChangedSignal("Text"):Connect(function()
+    local input = SearchBar.Text:lower()
+    for _, card in pairs(Container:GetChildren()) do
+        if card:IsA("Frame") then
+            card.Visible = card.Name:lower():find(input) ~= nil
+        end
+    end
+end)
